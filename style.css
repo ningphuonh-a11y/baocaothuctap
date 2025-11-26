@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 1s ease-in-out;
+    z-index: 1;
+    background-image: url('images/default2.jpg');
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+/* Header ở góc trên bên trái */
+.header {
+    font-family: Bungee Shade;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+    text-align: left;
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Layout 3 cột */
+.main-layout {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    height: 100vh;
+    padding: 80px 20px 20px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Cột trái - Tìm kiếm */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 65px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 2rem 2.5rem;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  font-family: "Calibri", "Times New Roman", serif;
+  color: snow ;
+  transition: all 0.4s ease-in-out;
+}
+
+/* Header */
+#greeting {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+#timeNow {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+/* Lịch */
+.calendar {
+  background: #f8f8f8;
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-header {
+  font-weight: bold;
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  color: #444;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.calendar-grid div {
+  padding: 0.4rem;
+  border-radius: 8px;
+}
+
+.calendar-grid .day-name {
+  font-weight: 600;
+  color: #666;
+}
+
+.calendar-grid .day {
+  color: #333;
+}
+
+.calendar-grid .today {
+  background: #2a4d9b;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(42, 77, 155, 0.6);
+}
+
+
+/* Cột giữa - Thời tiết */
+.center-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(2px);
+  padding: 1.5rem;
+  border-radius: 15px;
+}
+
+#cityInput {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+}
+
+#searchBtn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#searchBtn:hover { background: #45a049; }
+
+.weather-info {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.health-advice {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid #4CAF50;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: fadeIn 0.5s ease-in;
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.3)
+}
+
+.advice-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.advice-text {
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Cột phải - Ghi chú */
+.right-column {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mood-box {
+ background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.8rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-top: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  transition: all 0.3s ease;
+  font-family: "Calibri", "Times New Roman", serif;
+}
+
+.mood-box h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.mood-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.mood {
+  font-size: 2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.mood:hover {
+  transform: scale(1.25);
+}
+
+.mood.active {
+  transform: scale(1.35);
+  filter: drop-shadow(0 0 6px gold);
+}
+
+#moodMessage {
+  font-size: 1.05rem;
+  color: white;
+  min-height: 1.5em;
+  transition: all 0.3s ease;
+}
+
+
+.loading {
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+/* Chi tiết thời tiết */
+.weather-details {
+    font-size: 1.1rem;
+}
+
+.city-name {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.temperature {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.weather-description {
+    font-size: 1.3rem;
+    text-transform: capitalize;
+    margin-bottom: 0.5rem;
+}
+
+.additional-info {
+    margin-top: 1rem;
+    opacity: 0.9;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        padding: 100px 20px 20px 20px;
+    }
+    
+    .header {
+        position: relative;
+        top: auto;
+        left: auto;
+        text-align: center;
+        max-width: none;
+        margin-bottom: 20px;
+    }
+    
+    .left-column, .center-column, .right-column {
+        justify-content: flex-start;
+    }
+    
+    .mood-section {
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        padding: 80px 15px 15px 15px;
+        gap: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .temperature {
+        font-size: 2.5rem;
+    }
+    
+    .city-name {
+        font-size: 1.5rem;
+    }
+}

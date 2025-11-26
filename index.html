@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Tiết & Sức Khỏe - Theo dõi thời tiết và cảm xúc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Background Image -->
+        <div class="background-image" id="backgroundImage"></div>
+        <div class="overlay"></div>
+        
+        <!-- Header ở góc trên bên trái -->
+        <header class="header">
+            <h1>🌤️ WeatherCare</h1>
+            <p class="subtitle">Theo dõi thời tiết - Lưu lại cảm xúc mỗi ngày</p>
+        </header>
+
+      <!-- Bố cục 3 cột -->
+    <div class="main-layout">
+      <!-- Cột trái: Giờ & chào -->
+      <div class="left-column">
+        <div class="time-box">
+          <h2 id="greeting">Chào bạn 👋</h2>
+          <p id="timeNow"></p>
+         <div class="calendar">
+    <div class="calendar-header">
+      <span id="monthYear">Tháng 10/2025</span>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </div>
+       </div>
+
+      <!-- Cột giữa: Tìm kiếm + Thông tin thời tiết -->
+      <div class="center-column">
+        <div class="search-section">
+          <input type="text" id="cityInput" placeholder="Nhập tên thành phố...">
+          <button id="searchBtn">🔍 Tìm kiếm</button>
+          <div class="loading" id="loading" style="display: none;">⏳ Đang tải...</div>
+        </div>
+
+        <div class="weather-info" id="weatherInfo">
+          <p>Bạn muốn đến với thành phố nào?</p>
+        </div>
+ <div class="health-advice">
+          <div class="advice-icon">💡</div>
+          <div class="advice-text" id="adviceText">
+            Lời khuyên sức khỏe sẽ xuất hiện tại đây...
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải: Ghi chú tâm trạng -->
+      <div class="right-column">
+        <div class="mood-box">
+  <h3>🌈 Tâm trạng hôm nay</h3>
+  <div class="mood-icons">
+    <span class="mood" data-mood="vui">😊</span>
+    <span class="mood" data-mood="bth">😐</span>
+    <span class="mood" data-mood="buon">😞</span>
+    <span class="mood" data-mood="met">🥱</span>
+    <span class="mood" data-mood="phat">😡</span>
+  </div>
+  <p id="moodMessage">Bạn đang cảm thấy thế nào? 💬</p>
+</div>
+ </div>
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
